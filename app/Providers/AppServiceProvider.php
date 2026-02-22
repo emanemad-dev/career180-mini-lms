@@ -2,10 +2,16 @@
 
 namespace App\Providers;
 
+use App\Models\Lesson;
+use App\Policies\LessonPolicy;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
+    protected $policies = [
+        Lesson::class => LessonPolicy::class,
+    ];
+
     /**
      * Register any application services.
      */
